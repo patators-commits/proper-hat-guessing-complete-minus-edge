@@ -32,3 +32,17 @@ Adriaensen et al. proved `2n - 3 ≤ HG_P(K_n - e) ≤ 2n - 2` for `n ≥ 3` and
 - `ProperHatGuessing.lean` — top-level module re-exporting definitions and proofs.
 - `comparator.json` — `lake comparator` verification contract.
 - `formalization.yaml` — Palomar `v0.4` formalization metadata.
+
+---
+
+## Building and Verifying
+
+```bash
+python3 scripts/check-lean-sources.py
+lake exe cache get
+lake build
+ruby scripts/validate-formalization.rb
+./scripts/verify-comparator.sh
+```
+
+Submissions to Palomar use [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/).
