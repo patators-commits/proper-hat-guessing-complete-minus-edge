@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Proper Hat Guessing Number of the Complete Graph Minus an Edge (HG_P(K_n - e) = 2n - 2)"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization resolving Problem 7.4 of
+    S. Adriaensen, P. Bentley, A. Bishnoi, W. Cames van Batenburg, M. Kreiger,
+    L. van der Kuil, S. Mandal, A. Ramachandran, and J. Tuite (Hat guessing with proper
+    colorings, arXiv:2603.04909, March 2026), using the exact definitions of Google
+    DeepMind's FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean. Adriaensen
+    et al. proved that for n >= 3 the proper hat guessing number HG_P(K_n - e) of the
+    complete graph on n vertices minus an edge is either 2n - 3 or 2n - 2, leaving the
+    exact value open as Problem 7.4. This development proves that HG_P(K_n - e) = 2n - 2
+    for every n >= 3 by establishing both sharp directions: (1) an explicit winning
+    strategy at q = 2n - 2 colours via cyclic word weight cuts that couple the two
+    non-adjacent twin vertices with the (n - 2)-clique (completeGraphMinusEdge_winning_exists);
+    (2) an unconditional upper bound q <= 2n - 2 for every winning strategy on K_n - e
+    via an injective permutation-transposition encoding from Perm(Fin q) x Fin(n + 1)
+    into Perm(Fin q) x Fin n whenever q >= 2n - 1 (completeGraphMinusEdge_winning_le);
+    and (3) the resulting conditional-supremum evaluation
+    properHatGuessingNumber (completeGraphMinusEdge n) = 2 * n - 2 for all n >= 3
+    (properHatGuessingNumber_completeGraphMinusEdge).
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO", "cs.GT"]
+  msc2020: ["05C15", "05C57", "91A43"]
+
+sources:
+  - title: "Exact Determination of the Proper Hat Guessing Number of K_n - e via Cyclic Word Weight Cuts and Permutation-Layer Injection"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original proof resolving Problem 7.4 of Adriaensen et al. (arXiv:2603.04909, March
+      2026) directly in Lean 4 (no separate external manuscript exists). Establishes both
+      the new constructive lower bound HG_P(K_n - e) >= 2n - 2 for all n >= 3 (improving
+      the 2n - 3 lower bound of arXiv:2603.04909) and a self-contained permutation-injection
+      proof of the matching upper bound HG_P(K_n - e) <= 2n - 2 (also proved in
+      arXiv:2603.04909). Broader literature novelty beyond arXiv:2603.04909 and Formal
+      Conjectures (for instance, whether Problem 7.4 has been resolved independently in a
+      subsequent preprint since March 2026) has not been established by an exhaustive
+      external literature survey.
+  - title: "Hat guessing with proper colorings"
+    authors:
+      - "Sam Adriaensen"
+      - "Peter Bentley"
+      - "Anurag Bishnoi"
+      - "Wouter Cames van Batenburg"
+      - "Michael Kreiger"
+      - "Lars van der Kuil"
+      - "Saptarshi Mandal"
+      - "Anurag Ramachandran"
+      - "James Tuite"
+    id: "https://arxiv.org/abs/2603.04909"
+    type: "paper"
+    location: "arXiv:2603.04909 [math.CO], March 2026, Problem 7.4"
+    relationship: "background"
+    note: >-
+      Introduces the proper hat guessing number HG_P(G), proves HG_P(K_n) = 2n - 1 for
+      n >= 2 and 2n - 3 <= HG_P(K_n - e) <= 2n - 2 for n >= 3, and poses Problem 7.4
+      asking for the exact value of HG_P(K_n - e).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean"
+    relationship: "adapts"
+    note: >-
+      Uses character-for-character identical definitions of Strategy, Strategy.IsWinning,
+      properHatGuessingNumber, and completeGraphMinusEdge, and resolves the open value
+      question properHatGuessingNumber_completeGraphMinusEdge with exact answer 2 * n - 2.
+
+status:
+  scope: >-
+    Complete sorry-free formalization of all three advertised theorems in Challenge.lean
+    for every integer n >= 3:
+    (1) completeGraphMinusEdge_winning_exists constructs a winning strategy for q = 2n - 2
+    colours on completeGraphMinusEdge n by encoding the (n - 2)-clique colours as a subset
+    of weight -2 in the cyclic list of all 2n - 2 colours and coupling the guesses of the
+    two non-adjacent twin vertices (0 and 1) with an erase-stable prefix-maximum cut plan
+    for the (n - 2) clique vertices;
+    (2) completeGraphMinusEdge_winning_le proves that if a winning strategy exists on
+    completeGraphMinusEdge n for q colours (with n >= 3), then q <= 2n - 2, by ruling out
+    q >= 2n - 1 via an explicit injection Perm(Fin q) x Fin(n + 1) -> Perm(Fin q) x Fin n;
+    (3) properHatGuessingNumber_completeGraphMinusEdge combines the winning witness at
+    q = 2n - 2 with BddAbove of the winning palette set to evaluate the sSup definition
+    properHatGuessingNumber (completeGraphMinusEdge n) = 2 * n - 2.
+    For n <= 2, completeGraphMinusEdge n is edgeless (for n = 0, 1, 2 vertices with
+    labels 0 and 1 non-adjacent), which lies outside Problem 7.4's hypothesis 3 <= n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Finite SAT/CSP verification of winning proper hat guessing strategies at
+        (n, q) = (3, 4) and (4, 6), adversarial quantifier auditing, and complete
+        Lean 4.37.1 + Mathlib v4.37.1 formalization with zero sorry and zero native_decide.
+      cost:
+        wall_time: "2 hours"
+        spend_usd: "subscription-based"
+        hardware: "Windows workstation + cloud model APIs"
+      prompting_notes: >-
+        Finite-case strategy search confirmed q = 2n - 2 is achievable at n = 3 (P_3, q = 4)
+        and n = 4 (K_4 - e, q = 6), guiding the general cyclic-word Dyck-cut construction
+        and permutation-transposition upper-bound formalization for all n >= 3.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    None. All four definitions (Strategy, Strategy.IsWinning, properHatGuessingNumber, and
+    completeGraphMinusEdge) and the theorem signature
+    properHatGuessingNumber_completeGraphMinusEdge {n : Nat} (hn : 3 <= n) match
+    FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean verbatim, substituting the
+    resolved value 2 * n - 2 for properHatGuessingNumber_completeGraphMinusEdge.answer n.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Human author self-assessment by Aleksei Voskresenskii (no external human peer review
+    prior to submission): verified character-for-character definitional and statement
+    compatibility with FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean, checked
+    that BddAbove holds on Nat so sSup evaluates faithfully without lattice junk values,
+    and verified zero sorry, zero native_decide, zero compiler warnings, and standard
+    axioms across all modules.
+
+alignment:
+  namespace: "ProperHatGuessing"
+  statements:
+    - source: "Original proof (improving the 2n - 3 lower bound in arXiv:2603.04909): Winning strategy on K_n - e for q = 2n - 2 colours"
+      lean: "ProperHatGuessing.completeGraphMinusEdge_winning_exists"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of a winning strategy on completeGraphMinusEdge n with 2 * n - 2 colours for all n >= 3."
+    - source: "Adriaensen et al. (arXiv:2603.04909) & original permutation-layer proof: Upper bound q <= 2n - 2 for winning strategies on K_n - e"
+      lean: "ProperHatGuessing.completeGraphMinusEdge_winning_le"
+      module: "Solution"
+      status: "proved"
+      note: "Proves q <= 2 * n - 2 whenever a winning strategy exists on completeGraphMinusEdge n with n >= 3."
+    - source: "Original proof resolving Problem 7.4 of Adriaensen et al. (arXiv:2603.04909) / FormalConjectures properHatGuessingNumber_completeGraphMinusEdge"
+      lean: "ProperHatGuessing.properHatGuessingNumber_completeGraphMinusEdge"
+      module: "Solution"
+      status: "proved"
+      note: "Proves properHatGuessingNumber (completeGraphMinusEdge n) = 2 * n - 2 for all n >= 3."
+
+acknowledgements: >-
+  Sam Adriaensen, Peter Bentley, Anurag Bishnoi, Wouter Cames van Batenburg, Michael
+  Kreiger, Lars van der Kuil, Saptarshi Mandal, Anurag Ramachandran, and James Tuite for
+  posing Problem 7.4 in arXiv:2603.04909, the Google DeepMind Formal Conjectures authors
+  for the Lean problem formulation, and the Lean 4, Mathlib4, leanprover/comparator, and
+  Palomar Registry maintainers.

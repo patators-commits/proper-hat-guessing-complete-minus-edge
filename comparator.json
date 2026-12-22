@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ProperHatGuessing.completeGraphMinusEdge_winning_exists",
+    "ProperHatGuessing.completeGraphMinusEdge_winning_le",
+    "ProperHatGuessing.properHatGuessingNumber_completeGraphMinusEdge"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
