@@ -1,0 +1,32 @@
+{
+  "title": "Exact Proper Hat Guessing Number of the Complete Graph Minus an Edge (HG_P(K_n - e) = 2n - 2)",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization resolving Problem 7.4 of S. Adriaensen, P. Bentley, A. Bishnoi, W. Cames van Batenburg, M. Kreiger, L. van der Kuil, S. Mandal, A. Ramachandran, and J. Tuite (Hat guessing with proper colorings, arXiv:2603.04909, March 2026), using the exact definitions of Google DeepMind's FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean. Adriaensen et al. proved that for n >= 3 the proper hat guessing number HG_P(K_n - e) of the complete graph on n vertices minus an edge is either 2n - 3 or 2n - 2, leaving the exact value open as Problem 7.4. This development proves that HG_P(K_n - e) = 2n - 2 for every n >= 3 by establishing both sharp directions: (1) an explicit winning strategy at q = 2n - 2 colours via cyclic word weight cuts that couple the two non-adjacent twin vertices with the (n - 2)-clique (completeGraphMinusEdge_winning_exists); (2) an unconditional upper bound q <= 2n - 2 for every winning strategy on K_n - e via an injective permutation-transposition encoding from Perm(Fin q) x Fin(n + 1) into Perm(Fin q) x Fin n whenever q >= 2n - 1 (completeGraphMinusEdge_winning_le); and (3) the resulting conditional-supremum evaluation properHatGuessingNumber (completeGraphMinusEdge n) = 2 * n - 2 for all n >= 3 (properHatGuessingNumber_completeGraphMinusEdge).</p><p>Verified with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, accompanying <em>Action Sufficiency, Resource Economy, and Distributed Intelligence</em> (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "hat guessing number",
+    "graph theory",
+    "combinatorics",
+    "Action Sufficiency Theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/proper-hat-guessing-complete-minus-edge",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
