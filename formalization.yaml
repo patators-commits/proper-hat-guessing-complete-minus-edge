@@ -32,22 +32,6 @@ classification:
   msc2020: ["05C15", "05C57", "91A43"]
 
 sources:
-  - title: "Exact Determination of the Proper Hat Guessing Number of K_n - e via Cyclic Word Weight Cuts and Permutation-Layer Injection"
-    authors:
-      - "Aleksei Voskresenskii"
-    type: "original-proof"
-    relationship: "other"
-    author_endorsement: "participated"
-    note: >-
-      Original proof resolving Problem 7.4 of Adriaensen et al. (arXiv:2603.04909, March
-      2026) directly in Lean 4 (no separate external manuscript exists). Establishes both
-      the new constructive lower bound HG_P(K_n - e) >= 2n - 2 for all n >= 3 (improving
-      the 2n - 3 lower bound of arXiv:2603.04909) and a self-contained permutation-injection
-      proof of the matching upper bound HG_P(K_n - e) <= 2n - 2 (also proved in
-      arXiv:2603.04909). Broader literature novelty beyond arXiv:2603.04909 and Formal
-      Conjectures (for instance, whether Problem 7.4 has been resolved independently in a
-      subsequent preprint since March 2026) has not been established by an exhaustive
-      external literature survey.
   - title: "Hat guessing with proper colorings"
     authors:
       - "Sam Adriaensen"
@@ -61,12 +45,26 @@ sources:
       - "James Tuite"
     id: "https://arxiv.org/abs/2603.04909"
     type: "paper"
-    location: "arXiv:2603.04909 [math.CO], March 2026, Problem 7.4"
-    relationship: "background"
+    location: "arXiv:2603.04909 [math.CO], March 2026, Section 7 (Problem 7.4) and upper bound HG_P(K_n - e) <= 2n - 2"
+    relationship: "independently-proves"
     note: >-
-      Introduces the proper hat guessing number HG_P(G), proves HG_P(K_n) = 2n - 1 for
-      n >= 2 and 2n - 3 <= HG_P(K_n - e) <= 2n - 2 for n >= 3, and poses Problem 7.4
-      asking for the exact value of HG_P(K_n - e).
+      Adriaensen et al. introduce the proper hat guessing number HG_P(G), prove
+      HG_P(K_n) = 2n - 1 for n >= 2 and 2n - 3 <= HG_P(K_n - e) <= 2n - 2 for n >= 3,
+      and pose Problem 7.4 asking for the exact value of HG_P(K_n - e). For the combined
+      selection in Challenge.lean: (1) our selected upper bound
+      completeGraphMinusEdge_winning_le (q <= 2n - 2) independently proves the known
+      2n - 2 upper bound established in arXiv:2603.04909 via a self-contained
+      permutation-transposition injection Perm(Fin q) x Fin(n + 1) -> Perm(Fin q) x Fin n;
+      (2) our selected lower bound completeGraphMinusEdge_winning_exists constructs a
+      winning strategy at q = 2n - 2 colours via cyclic word weight cuts, improving on
+      the 2n - 3 lower bound of arXiv:2603.04909; and (3)
+      properHatGuessingNumber_completeGraphMinusEdge combines both bounds to determine
+      the exact formula HG_P(K_n - e) = 2n - 2 for all n >= 3 directly in Lean 4 (no
+      separate external manuscript exists). Broader priority in the external literature
+      beyond arXiv:2603.04909 and Formal Conjectures (for instance, whether the improved
+      lower bound and resulting exact formula for Problem 7.4 have been obtained
+      independently elsewhere since March 2026) is unknown and has not been established
+      by an exhaustive external literature survey.
     author_endorsement: "not-contacted"
 
 related_formalizations:
@@ -144,7 +142,9 @@ review:
     compatibility with FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean, checked
     that BddAbove holds on Nat so sSup evaluates faithfully without lattice junk values,
     and verified zero sorry, zero native_decide, zero compiler warnings, and standard
-    axioms across all modules.
+    axioms across Solution and all proof modules (Challenge.lean contains deliberate
+    sorry placeholders on its three selected declarations, and lake comparator verified
+    the corresponding Solution proofs).
 
 alignment:
   namespace: "ProperHatGuessing"
